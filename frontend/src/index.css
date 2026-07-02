@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #BAFF39;
+  --color-dim: #6E6E6E;
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-bg: #0a0a0a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--color-bg);
+  color: #fff;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.glass {
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.glass-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.glass-card:hover {
+  border-color: var(--color-accent);
+}
+
+.status-idle { border-left: 3px solid var(--color-dim); }
+.status-working { border-left: 3px solid var(--color-accent); animation: pulse 1.5s infinite; }
+.status-done { border-left: 3px solid #4ade80; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.feed-entry {
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+.feed-entry.highlight {
+  border-left-color: var(--color-accent);
+  color: #fff;
+}
